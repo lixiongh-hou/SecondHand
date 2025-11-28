@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.second.hand.R
 import com.second.hand.entity.Product
+import com.second.hand.routes.HomeRoutes
 import com.second.hand.ui.dialog.DeleteDialog
 import com.second.hand.ui.dialog.LoadingDialog
 import com.second.hand.ui.model.ProductDetailsViewModel
@@ -70,7 +71,10 @@ fun ProductDetailsScreen(
         loadingVisible = loadingVisible,
         loadingUiState = loadingUiState,
         loadingDismiss = viewModel::hideLoadingModal,
-        onDeleteProduct = viewModel::deleteProduct
+        onDeleteProduct = viewModel::deleteProduct,
+        toProductTrading = {
+            viewModel.toPage(HomeRoutes.ProductTradingScreen(it))
+        }
     )
 }
 
@@ -90,6 +94,7 @@ private fun ProductDetailsView(
     deleteDismiss: () -> Unit = {},
     loadingDismiss: () -> Unit = {},
     onDeleteProduct: () -> Unit = {},
+    toProductTrading: (Product) -> Unit = {}
 ) {
     AppScaffold(
         titleText = "商品详情",
@@ -101,7 +106,7 @@ private fun ProductDetailsView(
             modifier = Modifier.navigationBarsPadding()
         ) {
             BaseNetWorkView(
-                padding = PaddingValues(horizontal = 13.dp, vertical = 10.dp),
+                padding = PaddingValues(13.dp),
                 uiState = uiState,
                 onRetry = onRetry
             ) { product ->
@@ -207,7 +212,9 @@ private fun ProductDetailsView(
                         }, iconId = if (type == 2) R.drawable.ic_btn_true
                         else R.drawable.ic_btn_false
                     ) {
-
+                        if (type == 2) {
+                            toProductTrading.invoke(product)
+                        }
                     }
                     Spacer(modifier = Modifier.height(20.dp))
                 }

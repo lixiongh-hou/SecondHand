@@ -38,11 +38,18 @@ object HomeRoutes {
     data class SearchResultsScreen(val keyword: String) : NavKey
 
     /**
-     * 商品详情页预览
+     * 商品详情页
      *
      * @param id 商品ID
      * @param type 类型 0暂时无人下单 1交易已完成 2申请交易
      */
     @Serializable
     data class ProductDetailsScreen(val id: Int, val type: Int) : NavKey
+
+    /**
+     * 商品交易页
+     * @param product 商品实体类
+     */
+    @Serializable
+    data class ProductTradingScreen(val product: Product) : NavKey
 }

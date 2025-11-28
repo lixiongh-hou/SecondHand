@@ -214,9 +214,12 @@ private fun ReleaseProductContent(
 
 /**
  * 文本框
+ *
+ * 以下页面有做使用
+ * @sample com.second.hand.ui.view.ProductTradingView
  */
 @Composable
-private fun TextTitle(text: String = "") {
+fun TextTitle(text: String = "") {
     Row(verticalAlignment = Alignment.Top) {
         Text(text = text, fontSize = 16.sp, color = Color.Black, fontWeight = FontWeight.Bold)
         Text(text = "*", fontSize = 16.sp, color = Color(0xFFFF2929), fontWeight = FontWeight.Bold)
@@ -228,9 +231,12 @@ private fun TextTitle(text: String = "") {
  * @param value 输入框值
  * @param keyboardOptions 控制软件盘按钮下一步操作
  * @param onValueChange 输入框返回的值
+ *
+ * 以下页面有做使用
+ * @sample com.second.hand.ui.view.ProductTradingView
  */
 @Composable
-private fun TextEdit(
+fun TextEdit(
     value: String = "",
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     onValueChange: (String) -> Unit = {},
@@ -379,6 +385,9 @@ fun Button(
  * 城市选择器
  * @param openBottomSheet 是否开启城市选择对话框
  * @param onSelectCity 选择城市回调 city 城市拼接起来 浙江省 杭州市 余杭区
+ *
+ * 以下页面有做使用
+ * @sample com.second.hand.ui.view.ProductTradingView
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
