@@ -33,9 +33,11 @@ import com.second.hand.util.network.loading.PageLoading
  * 加载弹窗
  */
 @Composable
-fun <T>LoadingDialog(
+fun <T> LoadingDialog(
     uiState: BaseNetWorkUiState<T> = BaseNetWorkUiState.Loading,
     onDismiss: () -> Unit,
+    successText: String = "加载成功～",
+    errorText: String = "加载失败！",
 ) {
     Dialog(
         onDismissRequest = onDismiss, properties = DialogProperties(
@@ -70,7 +72,7 @@ fun <T>LoadingDialog(
                             Spacer(modifier = Modifier.height(13.dp))
 
                             Text(
-                                text = "加载失败！",
+                                text = errorText,
                                 style = MaterialTheme.typography.titleLarge
                             )
                         }
@@ -82,7 +84,7 @@ fun <T>LoadingDialog(
                             ImageDrawable(id = R.drawable.ic_loading_success)
                             Spacer(modifier = Modifier.height(13.dp))
                             Text(
-                                text = "加载成功～",
+                                text = successText,
                                 style = MaterialTheme.typography.titleLarge
                             )
                         }
@@ -102,9 +104,7 @@ fun <T>LoadingDialog(
 @Composable
 private fun LoadingDialogSuccessPreview() {
     SecondhandTheme {
-        LoadingDialog(uiState = BaseNetWorkUiState.Success("")) {
-
-        }
+        LoadingDialog(uiState = BaseNetWorkUiState.Success(""), onDismiss = {})
     }
 }
 
@@ -115,9 +115,7 @@ private fun LoadingDialogSuccessPreview() {
 @Composable
 private fun LoadingDialogErrorPreview() {
     SecondhandTheme {
-        LoadingDialog(uiState = BaseNetWorkUiState.Error(null, null)) {
-
-        }
+        LoadingDialog(uiState = BaseNetWorkUiState.Error(null, null), onDismiss = {})
     }
 }
 
@@ -128,6 +126,6 @@ private fun LoadingDialogErrorPreview() {
 @Composable
 private fun LoadingDialogPreview() {
     SecondhandTheme {
-        LoadingDialog<String> {}
+        LoadingDialog<String>(onDismiss = {})
     }
 }

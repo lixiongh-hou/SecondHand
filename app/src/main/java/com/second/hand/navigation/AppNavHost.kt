@@ -19,6 +19,7 @@ import com.second.hand.routes.MainRoutes
 import com.second.hand.ui.view.MainScreen
 import com.second.hand.ui.view.ProductDetailsScreen
 import com.second.hand.ui.view.ProductTradingScreen
+import com.second.hand.ui.view.ProductTradingSuccessScreen
 import com.second.hand.ui.view.ReleaseProductScreen
 import com.second.hand.ui.view.ReleaseReviewScreen
 import com.second.hand.ui.view.SearchResultsScreen
@@ -109,6 +110,16 @@ fun AppNavHost(toExit: () -> Unit = {}) {
                  */
                 entry<HomeRoutes.ProductTradingScreen> {
                     ProductTradingScreen(it.product)
+                }
+                /**
+                 * 商品交易成功页
+                 */
+                entry<HomeRoutes.ProductTradingSuccessScreen> {
+                    ProductTradingSuccessScreen(
+                        it.price,
+                        it.buyContactWx,
+                        it.cityInfo
+                    )
                 }
             },
             transitionSpec = {

@@ -68,4 +68,10 @@ interface ApiService {
      */
     @POST("v1/secondHand/deleteProduct")
     suspend fun deleteProduct(@Body body: RequestBody): NetworkResponse<List<JsonObject>>
+
+    /**
+     * 申请交易接口
+     */
+    @POST("v1/secondHand/applyTrade")
+    suspend fun applyTrade(@Body body: RequestBody): NetworkResponse<List<JsonObject>>
 }

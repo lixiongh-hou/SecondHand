@@ -52,4 +52,18 @@ object HomeRoutes {
      */
     @Serializable
     data class ProductTradingScreen(val product: Product) : NavKey
+
+    /**
+     * 商品交易成功页
+     *
+     * @param price 商品价格
+     * @param buyContactWx 购买人微信
+     * @param cityInfo 购买人城市
+     */
+    @Serializable
+    data class ProductTradingSuccessScreen(
+        val price: String,
+        val buyContactWx: String,
+        val cityInfo: String
+    ) : NavKey
 }
